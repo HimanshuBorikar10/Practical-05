@@ -1,0 +1,31 @@
+employees {
+  display: block;
+  font-family: Arial;
+  background-color: #f9f9f9;
+  padding: 10px;
+}
+
+employee {
+  display: block;
+  border: 1px solid gray;
+  margin: 8px;
+  padding: 8px;
+  background-color: #ffffff;
+}
+
+id, name, department, designation, email, salary {
+  display: block;
+  margin: 2px 0;
+}
+
+name {
+  font-weight: bold;
+  font-size: 14px;
+  color: darkred;
+}
+
+id{
+    font-weight: bold;
+    font-size: 15px;
+    color: darkblue
+}

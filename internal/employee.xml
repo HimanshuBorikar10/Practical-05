@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding ="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="employee.xsl"?>
+<!DOCTYPE employees[
+<!ELEMENT employees (employee+)>
+<!ELEMENT employee (id,name,department,designation,email,salary)>
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT department (#PCDATA)>
+<!ELEMENT designation (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT salary (#PCDATA)>
+]>
+
+<employees>
+    <employee>
+    <id>101</id>
+    <name>Himanshu Borikar</name>
+    <department>Computer Technology</department>
+    <designation>Student</designation>
+    <email>himanshu.borikar@gmail.com</email>
+    <salary>50000</salary>
+</employee>
+
+<employee>
+    <id>102</id>
+    <name>Ojas Rahate</name>
+    <department>Computer Technology</department>
+    <designation>Student</designation>
+    <email>ojas.rahate@gmail.com</email>
+    <salary>60000</salary>
+</employee>
+
+<employee>
+    <id>103</id>
+    <name>Arnav Sawai</name>
+    <department>Computer Technology</department>
+    <designation>Student</designation>
+    <email>arnav.sawai@gmail.com</email>
+    <salary>40000</salary>
+</employee>
+
+<employee>
+    <id>104</id>
+    <name>Shreyas Dudhe</name>
+    <department>Computer Technology</department>
+    <designation>Student</designation>
+    <email>shryeas.dudhe@gmail.com</email>
+    <salary>80000</salary>
+</employee>
+
+<employee>
+    <id>105</id>
+    <name>Yash Nimje</name>
+    <department>Computer Technology</department>
+    <designation>Student</designation>
+    <email>yash.nimje@gmail.com</email>
+    <salary>90000</salary>
+    </employee>
+</employees>

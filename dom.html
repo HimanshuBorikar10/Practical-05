@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Information</title>
+</head>
+<body>
+
+
+    <h1>Employee Information</h1>
+    <button onclick="getSecondEmployee()">Get Second Employee's Info</button>
+    
+    <h2>Second Employee's Data:</h2>
+    <div id="second-employee-info"></div>
+
+
+    <script>
+        // Function to load XML file using fetch
+        function loadXML() {
+            return fetch('practInternal.xml')
+                .then(response => response.text())
+                .then(str => {
+                    const parser = new DOMParser();
+                    return parser.parseFromString(str, "application/xml");
+                });
+        }
+
+
+        // Function to get the second employee's data
+        function getSecondEmployee() {
+            loadXML().then(xmlDoc => {
+                // Get all employee elements
+                const employees = xmlDoc.getElementsByTagName("employee");
+                
+                // Check if there are at least two employees
+                if (employees.length >= 2) {
+                    const secondEmployee = employees[1]; // Index 1 is the second employee
+
+
+                    // Extracting details of the second employee
+                    const id = secondEmployee.getElementsByTagName("id")[0].textContent;
+                    const name = secondEmployee.getElementsByTagName("name")[0].textContent;
+                    const department = secondEmployee.getElementsByTagName("department")[0].textContent;
+                    const designation = secondEmployee.getElementsByTagName("designation")[0].textContent;
+                    const email = secondEmployee.getElementsByTagName("email")[0].textContent;
+                    const salary = secondEmployee.getElementsByTagName("salary")[0].textContent;
+
+
+                    // Display the second employee's information
+                    document.getElementById("second-employee-info").innerHTML = `
+                        <p><strong>ID:</strong> ${id}</p>
+                        <p><strong>Name:</strong> ${name}</p>
+                        <p><strong>Department:</strong> ${department}</p>
+                        <p><strong>Designation:</strong> ${designation}</p>
+                        <p><strong>Email:</strong> ${email}</p>
+                        <p><strong>Salary:</strong> ${salary}</p>
+                    `;
+                } else {
+                    alert("There are less than 2 employees in the data.");
+                }
+            }).catch(err => {
+                console.error("Error loading XML file:", err);
+            });
+        }
+    </script>
+
+
+</body>
+</html>
